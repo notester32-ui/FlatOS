@@ -1,0 +1,47 @@
+FlatOS Builder - Versión Puppy Linux (Debian 13 Trixie + Kernel Linux 7.3.8)
+===========================================================================
+
+Esta carpeta es una copia independiente lista para ejecutarse directamente como
+usuario root en Puppy Linux (sin usar sudo ni apt-get en el anfitrión).
+
+Características incluidas en las ISOs generadas (32 bits x86 y 64 bits x86_64):
+- Base Debian 13 Trixie (glibc + systemd + apt) compactada en un único SquashFS
+  (< 1 GB ISO) con guardado de sesión estilo Puppy Linux al apagar/reiniciar.
+- Kernel Linux 7.3.8 compilado para 32 y 64 bits usando un chroot Debian 13
+  aislado si tu Puppy no tiene herramientas de compilación (--prebuilt-kernel
+  disponible para usar kernel binario Debian sin carga de CPU).
+- Arranque silencioso con barra de porcentaje hasta entrar al escritorio y
+  modos GRUB instalados (From Disk - Direct SquashFS o Copy to RAM).
+- Escritorio Fluxbox + barra Tint2 (orientación arriba/abajo configurable) +
+  monitor Conky con Disk I/O y métricas en vivo.
+- 10 idiomas (Inglés por defecto, ES, PT, FR, DE, IT, NL, PL, TR, RU), 100
+  temas únicos + editor manual de colores y 8 fondos SVG.
+- Audio ALSA multi-tarjeta (HDA, Intel SOF/SST, AMD ACP/SOF, AC97/PCI/USB),
+  Bluetooth con envío/recepción OBEX, control de brillo, WiFi, touchpad activo
+  por defecto, sincronización automática de hora por internet, captura y
+  grabación de pantalla en MP4 guardada en HOME, AppStore y soporte AppImage.
+
+Requisitos mínimos en el host:
+- Trabajar en una partición Linux (ext2/ext3/ext4) con al menos 6-10 GB libres
+  para no llenar la RAM ni el pupsave.
+- Herramientas básicas de descarga ya presentes en Puppy: curl, tar, gzip, xz.
+
+Uso todo-en-uno (recomendado, desde puppy/):
+  bash flatos-todo-en-uno.sh                # 32 bits (i386) + 64 bits (amd64)
+  bash flatos-todo-en-uno.sh --arch x86_64  # Solo 64 bits
+  bash flatos-todo-en-uno.sh --arch x86     # Solo 32 bits
+
+Uso en 3 pasos (opcional):
+  bash 1-descargar.sh
+  bash 2-compilar.sh
+  bash 3-compactar.sh
+
+Opciones útiles:
+  --arch x86_64      Construir/compactar solo 64 bits (o x86 para 32 bits)
+  --clean-rootfs     Reconstruir el rootfs Debian 13 desde cero
+  --fast             Compresión zstd más rápida para pruebas
+  --prebuilt-kernel  Usar kernel ya compilado de Debian en lugar de compilar 7.3.8
+  --fast-kernel      Compilar Kernel 7.3.8 omitiendo drivers DRM PCI pesados
+
+Credenciales por defecto: flatos / flatos (auto-login sudo) y root / flatos.
+Las ISOs finales se guardan en: puppy/out/
