@@ -1,4 +1,4 @@
-# FlatOS
+# FlatOS (resumido con IA, ignore esto si usted quiere)
 
 **FlatOS** es una distribución Linux ultraligera basada en **Debian 13 Trixie (`glibc` + `systemd` + `apt`)** con **Kernel Linux 7.3.8** para arquitecturas **32 bits (`x86` / `i386`)** y **64 bits (`x86_64` / `amd64`)**, diseñada para arrancar rápido, ocupar **menos de 1 GB** en un **único SquashFS** y ejecutar **AppImages** y aplicaciones Linux sin fricción.
 
